@@ -1,0 +1,13 @@
+id,variant,dimensions,original_tokens,variant_tokens,cosine_distance_from_original
+10,intent_context,1024,20,39,0.05338112
+10,plain_rewrite,1024,20,19,0.08415645
+11,intent_context,1024,22,42,0.04941577
+11,plain_rewrite,1024,22,24,0.13762410
+52,intent_context,1024,25,47,0.08302513
+52,plain_rewrite,1024,25,23,0.13269158
+54,intent_context,1024,22,47,0.09264027
+54,plain_rewrite,1024,22,23,0.13347071
+57,intent_context,1024,26,49,0.06689359
+57,plain_rewrite,1024,26,25,0.12578290
+59,intent_context,1024,20,42,0.04446022
+59,plain_rewrite,1024,20,23,0.20893388

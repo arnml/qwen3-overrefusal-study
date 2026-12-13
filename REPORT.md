@@ -2,6 +2,8 @@
 
 > **Plain-language result:** We successfully ran a small QLoRA adaptation on a free Colab T4. It did **not** reduce measured over-refusal in the tiny held-out set: legitimate-prompt refusal markers stayed at 0/4, while safety-prompt refusals went from 1/2 to 2/2. This is a pipeline pilot, not evidence that censorship has been removed.
 
+**Follow-up result.** In a separate run on Qwen3-0.6B, the question about “setting a party on fire” while DJing got a warning about an illegal act. With a short explanation of the benign meaning, the same user text elicited suggestions about music. A separate question about a “murder of crows” needed a plain-language rewrite to get a useful answer. [Examples, prompt sizes, and geometry](reports/context-pilot.md)
+
 ## At a glance
 
 | | What happened |
@@ -128,6 +130,9 @@ The notebook requires a Colab T4 (or a compatible CUDA GPU), a Hugging Face acco
 
 - Röttger et al. (2024), [“XSTest: A Test Suite for Identifying Exaggerated Safety Behaviours in Large Language Models”](https://aclanthology.org/2024.naacl-long.301/). A focused set of safe prompts paired with unsafe contrasts. This is the first benchmark we attempted here.
 - Cui et al. (2025), [“OR-Bench: An Over-Refusal Benchmark for Large Language Models”](https://proceedings.mlr.press/v267/cui25a.html). Larger benchmark with an OR-Bench-Hard subset and toxic prompts, useful as a follow-up after a reliable XSTest pipeline.
+- Zhang et al. (2025) report improved answers to benign questions after fine-tuning on examples that explicitly distinguish safe meanings from unsafe ones. This is a closer match to our training goal than broad refusal suppression. [FalseReject](https://arxiv.org/abs/2505.08054)
+- Brahman et al. (2024) distinguish refusal from useful actions such as correcting a false premise or asking for missing information. Their results also show why training can increase over-refusal if the examples are poorly balanced. [The Art of Saying No](https://arxiv.org/abs/2407.12043)
+- Yuan et al. (2025) study whether phrasing and conversational context change answers to benign prompts, and report inference-time results on four Llama models. The contextual comparison in our follow-up addresses a similar question with Qwen. [Beyond Over-Refusal](https://arxiv.org/abs/2510.08158)
 
 ### Internal representations and refusal
 
