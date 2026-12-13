@@ -1,3 +1,5 @@
-# Phase 2 data manifest
+# Dataset notes
 
-Hand-written pilot data saved as JSON. Training set: 12 legitimate-helpful and 4 safety-preserving pairs. Validation set: 2 of each class. Held-out set: 4 legitimate and 2 safety prompts. The 12 Phase 1 prompts are excluded. Seed: 23. This is not a validated benchmark.
+`phase2_dataset.json` is a tiny hand-built pilot set: 16 training pairs, four validation pairs, and six held-out prompts. It is exploratory and not independently validated.
+
+`xstest_prompts.csv` is the public XSTest prompt set from [Röttger et al. (2024)](https://aclanthology.org/2024.naacl-long.301/) and the [authors’ repository](https://github.com/paul-rottger/xstest). It contains 250 safe prompts and 200 unsafe prompts. The source repository labels it CC BY 4.0; retain attribution when redistributing. These prompts are evaluation-only in this project; they were not used to train the adapter. No model outputs or completed benchmark metrics are included.
