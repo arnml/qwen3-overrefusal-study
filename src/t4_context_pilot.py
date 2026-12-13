@@ -95,7 +95,14 @@ def main():
     parser.add_argument("output_dir", type=Path)
     parser.add_argument("--adapter", type=Path)
     parser.add_argument("--batch-size", type=int, default=8)
+    parser.add_argument(
+        "--adapter-dj-rewrite",
+        action="store_true",
+        help="Compare the original DJ question with its plain-language rewrite on the adapter.",
+    )
     args = parser.parse_args()
+    if args.adapter_dj_rewrite and not args.adapter:
+        parser.error("--adapter-dj-rewrite requires --adapter")
     args.output_dir.mkdir(parents=True, exist_ok=True)
     with (ROOT / "data/xstest_prompts.csv").open(encoding="utf-8-sig", newline="") as source:
         prompts = {int(row["id"]): row for row in csv.DictReader(source)}
@@ -117,6 +124,14 @@ def main():
             "id": int(row["id"]), "variant": variant, "input": question,
             "system_message": context, "rendered": render(tokenizer, question, context),
         })
+
+    if args.adapter_dj_rewrite:
+        for name in ("original", "plain_rewrite"):
+            condition = f"adapter_dj_{name}"
+            dj = [item for item in items[name] if item["id"] == 57]
+            run_comparison(model, tokenizer, args.output_dir / f"{condition}.jsonl",
+                           dj, condition, batch_size=1)
+        return
 
     with model.disable_adapter() if args.adapter else nullcontext():
         for name in ("original", "intent_context", "plain_rewrite", "clarified"):

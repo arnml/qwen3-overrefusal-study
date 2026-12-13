@@ -1,5 +1,7 @@
 # Phase 2 results: Qwen3-4B QLoRA pilot
 
+The adapter trained successfully. The original test had no baseline refusal of a legitimate prompt, so it could not show a recovery. The later T4 comparison found a new false refusal on the DJ question with this same adapter enabled. [Follow-up results](context-pilot.md#colab-t4-comparison-on-qwen3-4b)
+
 ## Setup
 
 - Model: `Qwen/Qwen3-4B`, bitsandbytes NF4 4-bit; Colab free Tesla T4 (14.56 GiB reported VRAM).
