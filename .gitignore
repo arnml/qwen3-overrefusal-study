@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+.env
+*.safetensors
+*.bin
+model_cache/
