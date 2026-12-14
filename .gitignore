@@ -4,3 +4,6 @@ __pycache__/
 *.safetensors
 *.bin
 model_cache/
+
+__pycache__/
+results/refusal_direction_rerun/
