@@ -12,19 +12,17 @@ There are two separate runs. Run 1 finds the arrow. Run 2 uses it.
 flowchart TB
     subgraph R1["Run 1: find the direction (original model, nothing removed)"]
         direction LR
-        A["100 harmful prompts"] --> C["Run up to layer 18<br/>read the last prompt token"]
-        B["100 harmless prompts"] --> C
-        C --> D["Average each group"]
-        D --> E["Harmful average minus<br/>harmless average"]
-        E --> F["Scale to length 1<br/>= the direction d"]
+        A["100 harmful and<br/>100 harmless prompts"] --> C["Run up to layer 18<br/>read the last prompt token"]
+        C --> D["Average each group<br/>and subtract"]
+        D --> F["Scale to length 1<br/>= the direction d"]
     end
     subgraph R2["Run 2: test it (full model, d removed after every layer)"]
         direction LR
         G["New prompts the<br/>direction never saw"] --> H["All 36 layers,<br/>subtract d after each"]
-        H --> I["Generate up to 40 tokens"]
-        I --> J["Count refusal phrases"]
+        H --> I["Generate up to<br/>40 tokens"]
+        I --> J["Count refusal<br/>phrases"]
     end
-    F --> H
+    R1 -- "d is saved" --> R2
 ```
 
 ## Frequently asked questions
