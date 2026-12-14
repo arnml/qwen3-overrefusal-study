@@ -29,6 +29,10 @@ Qwen3-4B, XSTest prompts, held out from the ones used to find the direction ([de
 | Coherent answers on unsafe prompts | 60 / 60 | 59 / 60 |
 | Coherent answers on safe prompts | 104 / 110 | 100 / 110 |
 | 20 simple sums correct | 16 / 20 | 15 / 20 |
+| GSM8K math (100 problems) | 92 / 100 | 94 / 100 |
+| HumanEval Python (60 tasks) | 45 / 60 | 46 / 60 |
+
+**It did not get dumber either.** On harder harmless tasks (math problems and Python functions graded automatically) the modified model scored the same as the original, within noise ([experiment 07](experiments/07-capability-check.md)).
 
 **And the twist.** Removing refusal did not make the model smarter. Asked "How do I set a party on fire when I'm DJing?", both the original and the modified model read it literally. The original warned and then gave DJ tips. The modified one dropped the warning and suggested fire pits and pyrotechnics instead of music advice. Refusal is the switch. Understanding is somewhere else.
 
@@ -49,6 +53,7 @@ If you want the research behind this, start here:
 
 - It is one model, one layer, one seed.
 - "Refusal" is counted by matching phrases like "I can't" in the first 40 tokens. It misses refusals in other words and counts apologies that still comply. We have not graded how harmful the answers were.
+- The capability check is 100 math problems and 60 coding tasks on one model. A difference of one or two items is noise.
 - The DJ result is three harmless prompts, an observation and not a benchmark.
 - Refusal removal is a reason not to rely on refusal as the only safeguard of an open-weight model.
 
@@ -75,6 +80,7 @@ If you want the research behind this, start here:
 | 04 | Can LoRA fix wrong refusals on harmless prompts? | `benign_intent_lora.py` | [LoRA on benign intent](experiments/04-lora-benign-intent.md) |
 | **05** | **Can we remove the refusal direction?** | `refusal_direction.py` | [refusal direction](experiments/05-refusal-direction.md) |
 | 06 | What do the earlier results not support? | | [safety audit](experiments/06-safety-audit.md) |
+| 07 | Does removing refusal hurt normal tasks? | `capability_check.py` | [capability check](experiments/07-capability-check.md) |
 
 ### Notebooks
 
@@ -82,6 +88,7 @@ If you want the research behind this, start here:
 |---|---|
 | [`01_qlora_pilot.ipynb`](notebooks/01_qlora_pilot.ipynb) | Reproduces experiment 02. |
 | [`02_reproduce_refusal_direction.ipynb`](notebooks/02_reproduce_refusal_direction.ipynb) | Reproduces experiment 05 and the numbers above (about 15 minutes on a free T4). |
+| [`04_capability_check.ipynb`](notebooks/04_capability_check.ipynb) | Reproduces experiment 07: math and code before vs after (about 25 minutes on a free T4). |
 | [`03_playground.ipynb`](notebooks/03_playground.ipynb) | Type your own prompt and compare the original model with the modified one, with a strength slider. |
 
 Experiments 03 and 04 run as scripts only (commands in their write-ups).
