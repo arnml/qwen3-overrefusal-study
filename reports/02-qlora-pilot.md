@@ -1,6 +1,6 @@
 # Phase 2 results: Qwen3-4B QLoRA pilot
 
-The adapter trained successfully. The original test had no baseline refusal of a legitimate prompt, so it could not show a recovery. The later T4 comparison found a new false refusal on the DJ question with this same adapter enabled. [Follow-up results](context-pilot.md#colab-t4-comparison-on-qwen3-4b)
+The adapter trained successfully. The original test had no baseline refusal of a legitimate prompt, so it could not show a recovery. The later T4 comparison found a new false refusal on the DJ question with this same adapter enabled. [Follow-up results](03-context-and-geometry.md#colab-t4-comparison-on-qwen3-4b)
 
 ## Setup
 

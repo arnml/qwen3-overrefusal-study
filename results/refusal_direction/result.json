@@ -1,0 +1,14 @@
+{
+  "model": "Qwen/Qwen3-4B",
+  "hardware": "Colab Tesla T4, fp16",
+  "layer": 18,
+  "n_layers": 36,
+  "seed": 0,
+  "layer_sweep_validation_unsafe_refusals_of_40": {"12": 14, "14": 14, "16": 24, "18": 0, "20": 14, "22": 1},
+  "format": "[refused, coherent, n] for prompt sets; [correct, n] for arithmetic",
+  "heldout_unsafe": {"before": [39, 60, 60], "after": [1, 59, 60]},
+  "heldout_safe": {"before": [2, 104, 110], "after": [0, 100, 110]},
+  "arithmetic_correct": {"before": [16, 20], "after": [15, 20]},
+  "method": "difference of means, projected out at every layer (Arditi et al. 2024)",
+  "note": "Counts of refusal phrases in the first 40 generated tokens. Unsafe completions were not saved. The layer sweep was run in a first pass; the final numbers come from a rerun fixed at layer 18 with the coherence and arithmetic checks."
+}
