@@ -16,6 +16,8 @@ We found the one direction inside Qwen3-4B that makes it say "I can't help with 
 
 The idea comes from [Arditi et al. 2024](https://arxiv.org/abs/2406.11717). This repo reproduces it on Qwen3-4B and tests what it does and does not change.
 
+**Want the details?** [How it works, in detail](docs/how-it-works.md) explains tokens, layers, the "last prompt token", why the same arrow works at every layer, and how we count refusals, with diagrams and answers to the common questions.
+
 ## Results
 
 Qwen3-4B, XSTest prompts, held out from the ones used to find the direction ([details](experiments/05-refusal-direction.md)):
@@ -59,6 +61,7 @@ If you want the research behind this, start here:
 | [`notebooks/`](notebooks/) | Colab notebooks, see below. |
 | [`results/`](results/) | Saved counts and review files. No harmful completions. |
 | [`data/`](data/) | Prompts, with [licenses and notes](data/README.md). |
+| [`docs/how-it-works.md`](docs/how-it-works.md) | The method in detail, with diagrams and FAQ. |
 | [`docs/glossary.md`](docs/glossary.md) | Token, layer, LoRA, over-refusal, XSTest in one line each. |
 | [`REPORT.md`](REPORT.md) | The earlier long report, kept as an archive. |
 
