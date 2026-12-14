@@ -50,4 +50,6 @@ python src/refusal_direction.py --model Qwen/Qwen3-4B --layers 18 --out results/
 
 Drop `--layers` to sweep the middle third of the network and pick the best layer on a validation split.
 
+Try your own prompts: [notebooks/refusal_direction_playground.ipynb](https://colab.research.google.com/github/arnml/qwen3-overrefusal-study/blob/main/notebooks/refusal_direction_playground.ipynb) (original vs modified, with a strength slider).
+
 Folders: `src/` code · `data/` prompts ([notes and licenses](data/README.md)) · `results/` saved outputs · `reports/` write-ups · `docs/` glossary.

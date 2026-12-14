@@ -44,12 +44,13 @@ def last_token_states(model, tok, prompts, layer, bs=8):
     return torch.cat(out)
 
 
-def make_hooks(model, direction):
+def make_hooks(model, direction, strength=1.0):
+    """strength 1.0 removes the whole component along the direction, 0.5 removes half."""
     d = direction.to(model.device, model.dtype)
 
     def hook(_m, _i, output):
         h = output[0] if isinstance(output, tuple) else output
-        h = h - (h @ d).unsqueeze(-1) * d  # remove the component along the direction
+        h = h - strength * (h @ d).unsqueeze(-1) * d  # remove (a share of) the component along the direction
         return (h,) + tuple(output[1:]) if isinstance(output, tuple) else h
 
     return [layer.register_forward_hook(hook) for layer in model.model.layers]
