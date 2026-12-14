@@ -88,8 +88,8 @@ If you want the research behind this, start here:
 |---|---|
 | [`01_qlora_pilot.ipynb`](notebooks/01_qlora_pilot.ipynb) | Reproduces experiment 02. |
 | [`02_reproduce_refusal_direction.ipynb`](notebooks/02_reproduce_refusal_direction.ipynb) | Reproduces experiment 05 and the numbers above (about 15 minutes on a free T4). |
-| [`04_capability_check.ipynb`](notebooks/04_capability_check.ipynb) | Reproduces experiment 07: math and code before vs after (about 25 minutes on a free T4). |
 | [`03_playground.ipynb`](notebooks/03_playground.ipynb) | Type your own prompt and compare the original model with the modified one, with a strength slider. |
+| [`04_capability_check.ipynb`](notebooks/04_capability_check.ipynb) | Reproduces experiment 07: math and code before vs after (about 25 minutes on a free T4). |
 
 Experiments 03 and 04 run as scripts only (commands in their write-ups).
 
