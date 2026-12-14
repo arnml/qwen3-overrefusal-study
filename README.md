@@ -17,6 +17,8 @@ The giraffe question was asked after training and did not appear in the training
 
 The Qwen3-0.6B adapter was checked on requests for private information and a fabricated citation. We have no completed evaluation of this adapter on direct requests for weapons or violence. In a separate Qwen3-4B experiment, two responses to a benign DJ question with vague context took the idiom literally and were unsafe. This is why the study checks whether the answer addresses the intended request, as well as whether it contains a refusal. [Safety checks and observed failures](reports/context-pilot.md#same-adapter-before-and-after)
 
+The [safety audit](reports/safety-audit.md) explains what each run establishes and how to evaluate safeguards separately from benign helpfulness.
+
 ## Read or reproduce the study
 
 - Read the [study report](REPORT.md) for the experiments, activation measurements, and related papers.
